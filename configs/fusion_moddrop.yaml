@@ -1,0 +1,5 @@
+# Own idea: fusion trained with modality dropout (30% of training movies lose one input).
+name: fusion-moddrop
+modalities: [text, image]
+train: {epochs: 30, batch_size: 256, lr: 1.0e-3, weight_decay: 1.0e-4, proj: 256, hidden: 512, dropout: 0.3, modality_dropout: 0.3}
+seeds: [0, 1, 2, 3, 4]

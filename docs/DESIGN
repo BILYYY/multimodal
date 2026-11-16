@@ -1,0 +1,178 @@
+# Project design notes
+
+The "what did I do and why" for the report and the presentation. Section 8
+lists the questions you are most likely to be asked.
+
+## 1. The project in four sentences
+
+A movie has a plot summary and a poster, and one or more genres. I predict the
+genres from the plot, from the poster, and from both together. I measure how
+much the second input adds, and for which genres. Then I test what the
+two-input model does when one input is missing, and whether training with
+modality dropout makes it cope.
+
+## 2. Research question (written before the main experiments)
+
+> **When does a movie poster add information that the plot does not already
+> give, and can a fusion model keep working when one of the two is missing?**
+
+**Investigation 1: which inputs help?** TF-IDF baseline, text-only, image-only
+and fusion, same data, same network design, same metrics; results overall and
+per genre. *Why it is useful:* a second modality costs data and compute.
+Averages can hide that it helps a lot for a few genres and not at all for others.
+
+**Investigation 2: a missing input (the practical challenge and my idea).** In
+real catalogues some movies have no poster or no description. The fusion model
+is tested with both inputs, with the poster missing and with the plot missing.
+Then the same model is trained with **modality dropout**: 30% of training
+movies lose one input, chosen at random. *Why it is useful:* a model trained
+only on complete movies may lean on one input or break when the other
+disappears; this measures it and tests a cheap fix.
+
+**Hypotheses, stated up front**
+
+- H1: Text only is much better than image only. A plot describes the story; a poster only hints at it.
+- H2: Fusion beats text only by a small margin overall, with the gain concentrated in visually distinctive genres (for example Animation, Horror, Western).
+- H3: The plain fusion model loses far more when the plot is missing than when the poster is missing, and with the plot missing it falls below the image-only model.
+- H4: Modality dropout brings both missing-input cases close to the single-input models, at little or no cost when both inputs are present.
+
+Report whatever comes out; the brief says a careful negative result counts.
+
+**Honesty about the idea.** Modality dropout is known (ModDrop, Neverova et
+al., 2016), and MM-IMDb has stronger published fusion methods (Arevalo et al.,
+2017). What is mine is the controlled missing-input test on this dataset, the
+per-genre analysis and the interpretation. The goal is to understand the
+behaviour, not to beat published numbers.
+
+## 3. Data and splits
+
+MM-IMDb raw release, official split unchanged: 15,552 train, 2,608 dev, 7,799
+test. Labels: genres with at least 100 training movies (drops News, Talk-Show
+and Reality-TV, which have 39, 2 and 1). Text: the longest plot of each movie.
+Image: the poster resized to 224 x 224 without cropping, so nothing is cut off.
+
+Worth saying about the data:
+
+- **Multilabel:** a movie has two to three genres on average, so each genre is its own yes/no question.
+- **Very imbalanced:** Drama is on more than half of the movies, Film-Noir on about 1%. Accuracy would be meaningless; see the metrics.
+- **Noisy labels:** genres come from IMDb contributors. Some "wrong" predictions are arguably missing labels. Look for these in the error analysis.
+
+## 4. How a movie becomes a prediction
+
+**Frozen encoders (never trained here).**
+- Plot: tokenised (up to 256 tokens) and passed through `all-MiniLM-L6-v2`, a 6-layer transformer; the token vectors are averaged into one 384-vector.
+- Poster: passed through ResNet-50 pretrained on ImageNet; the 2048-vector after global average pooling is taken.
+
+Both vectors are standardised with the training mean and standard deviation.
+
+**The network I train** (`mm/models.py`). Each input goes through its own
+projection (linear layer to 256, ReLU, dropout 0.3). The projections are
+concatenated, then linear to 512, ReLU, dropout, linear to 23 logits, one per
+genre. A sigmoid turns each logit into a probability. Text-only and image-only
+use the same network with one input, so only the inputs differ. This is
+"early concatenation fusion", the simplest kind.
+
+**Decision.** A genre is predicted when its probability passes one threshold,
+chosen on the dev split.
+
+**Baseline.** TF-IDF of the plot (words and word pairs, fitted on training
+plots) with one logistic regression per genre; C chosen on dev. *Why this
+baseline:* it is the brief's suggestion, it uses the same text, and it has no
+pretrained knowledge, so it shows what the pretrained text encoder contributes.
+
+**A missing input** is a vector of zeros. After standardisation zero is the
+training average, so it means "no information about this movie".
+
+**Pretraining overlap, which the brief asks about.** ResNet-50 was trained on
+ImageNet photos of objects; movie posters are not part of it as far as is
+known. The text encoder was trained on a very large mix of web text pairs;
+whether IMDb plot summaries are among them is not known. Neither encoder was
+trained on genre labels. State this as uncertain.
+
+## 5. Loss and training
+
+Loss: binary cross-entropy summed over genres, i.e. for every genre
+`-[y log p + (1 - y) log(1 - p)]`, averaged. It treats the genres as
+independent yes/no decisions, which is what multilabel means.
+
+AdamW, learning rate 1e-3 with warm-up and decay (one-cycle), batch 256, 30
+epochs, weight decay 1e-4. After each epoch the dev macro-AP is computed; the
+best epoch is kept. Five seeds per model. Because the encoders are frozen and
+their outputs saved, a run takes seconds.
+
+Modality dropout: for each training movie, with probability 0.3, one of its two
+inputs (chosen at random, never both) is replaced by zeros.
+
+## 6. Metrics
+
+| Metric | Meaning |
+|---|---|
+| Micro-F1 | F1 over all (movie, genre) decisions pooled; dominated by frequent genres |
+| Macro-F1 | F1 per genre, then averaged; every genre counts the same, so rare genres matter |
+| Samples-F1 | F1 per movie, then averaged |
+| Macro-AP | average precision per genre (area under its precision-recall curve), then averaged; needs no threshold |
+
+Macro-AP is the main number for comparisons because it does not depend on the
+threshold. The F1 scores use one threshold per model, chosen on dev to
+maximise micro-F1. In the missing-input tests the same threshold is kept (the
+system does not know in advance that an input will be missing), so F1 can move
+a lot there; say so.
+
+## 7. What keeps the comparison fair
+
+- Official split; test used once, at the end. Genre rule uses the training split only.
+- TF-IDF, standardisation and all weights are fitted on training data only; C, epoch and threshold on dev.
+- Same network design, optimiser, epochs and seeds for text-only, image-only and fusion.
+- Investigation 2 changes one training setting (modality dropout) and nothing else.
+- Hyperparameters are sensible defaults, not tuned per model. State this as a limitation.
+
+## 8. Questions to be ready for
+
+- *How does an input become a prediction?* Section 4. *How is the loss calculated?* Section 5.
+- *Why sigmoid and not softmax?* Softmax forces the genres to compete for one unit of probability; a movie can be Drama and Romance at once.
+- *Why freeze the encoders?* 15,000 movies are few for fine-tuning two large encoders; frozen features make five seeds and several models affordable. The brief allows a trained fusion classifier on frozen encoders.
+- *What exactly did you train?* The projections and the classifier, about one million weights. Not the encoders.
+- *Why can fusion be worse than text only?* More inputs mean more weights to fit on the same data; if the poster adds little, it mostly adds noise.
+- *Why zeros for a missing input?* Section 4. An alternative is a learned "missing" vector; that would be a reasonable extension.
+- *Why not accuracy?* With 23 mostly-absent genres, predicting "no" everywhere is over 90% accurate and useless.
+- *Show me the split / a failed prediction.* `features/genres.json`, `mm/data.py`, `results/error_analysis.md`.
+
+## 9. What to look for when the results are in
+
+1. `summary.md`, Investigation 1: the gap between text only and image only (H1), and between fusion and text only (H2). Is the fusion gain larger than the spread over seeds?
+2. `figures/investigation1_per_genre.png`: which genres gain from the poster. Do they make visual sense?
+3. `figures/poster_helped.png` and the tables in `error_analysis.md`: look at the posters. What on them signals the genre (drawing style, darkness, weapons, faces)? That is your own analysis.
+4. `figures/investigation2_missing_input.png`: the drop of plain fusion against the single-input reference lines (H3), and what modality dropout changes (H4).
+5. "Most confident wrong genres": decide for ten of them whether the model or the label is wrong.
+6. Compare TF-IDF with the text-only network: what does the pretrained encoder add over word counts?
+
+## 10. Limitations to discuss
+
+- Frozen encoders, one simple fusion method; fine-tuning or gated fusion could do better.
+- Plots truncated at 256 tokens; posters squeezed to a square.
+- Label noise and one dataset; missing inputs are simulated by zeros, real missing data may look different.
+- Five seeds; hyperparameters not tuned; uncertain overlap of the text encoder's training data.
+
+## 11. How the brief's requirements are met
+
+| Requirement | Where |
+|---|---|
+| 1. Task, dataset, question stated first | sections 1 to 3 |
+| 2. Baseline, justified | TF-IDF multilabel linear classifier, section 4 |
+| 3. Trained neural component; architecture, loss, training | fusion classifier, sections 4 and 5 |
+| 4. Two focused investigations | section 2 |
+| 5. Train/dev/test, metrics, error examples | sections 3 and 6; `error_analysis.md`, `poster_helped.png` |
+| 6. Code, configs, split definitions, saved results | this repository; `features/genres.json` |
+| Track C specifics: text-only on the same features, missing-input definition, same partitions, results by genre | sections 2, 4 and 9 |
+| Pretrained models: what was frozen, overlap | section 4 |
+| Repeat runs, compute | five seeds; device and time in `summary.md` (add the feature-extraction time from `run_all.log`) |
+| Checkpoint | `results/runs/fusion/seed0/model.pt`, checked by `scripts/evaluate.py` |
+
+## 12. AI statement (facts to put in the report)
+
+Claude (Anthropic, model Fable 5.2, November 2026) was used to plan the project
+and write the experiment pipeline. Checks to describe: hand-computed metric
+tests (`tests/test_metrics.py`); `scripts/evaluate.py` reproduces saved metrics
+from the checkpoint; you inspected the dataset yourself before any modelling
+(split sizes and genre counts); and you ran every experiment yourself. All
+numbers and figures in the report must come from your own runs.

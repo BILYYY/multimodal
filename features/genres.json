@@ -1,0 +1,86 @@
+{
+ "genres": [
+  "Drama",
+  "Comedy",
+  "Romance",
+  "Thriller",
+  "Crime",
+  "Action",
+  "Adventure",
+  "Horror",
+  "Documentary",
+  "Mystery",
+  "Sci-Fi",
+  "Fantasy",
+  "Family",
+  "War",
+  "Biography",
+  "History",
+  "Music",
+  "Animation",
+  "Musical",
+  "Western",
+  "Sport",
+  "Short",
+  "Film-Noir"
+ ],
+ "train_counts": {
+  "Drama": 8424,
+  "Comedy": 5108,
+  "Romance": 3226,
+  "Thriller": 3113,
+  "Crime": 2293,
+  "Action": 2155,
+  "Adventure": 1611,
+  "Horror": 1603,
+  "Documentary": 1234,
+  "Mystery": 1231,
+  "Sci-Fi": 1212,
+  "Fantasy": 1162,
+  "Family": 978,
+  "War": 806,
+  "Biography": 788,
+  "History": 680,
+  "Music": 634,
+  "Animation": 586,
+  "Musical": 503,
+  "Western": 423,
+  "Sport": 379,
+  "Short": 281,
+  "Film-Noir": 202
+ },
+ "dropped_genres": {
+  "News": 39,
+  "Talk-Show": 2,
+  "Reality-TV": 1
+ },
+ "rule": "genres with at least 100 training movies",
+ "text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+ "image_encoder": "torchvision resnet50 IMAGENET1K_V2",
+ "splits": {
+  "train": {
+   "n": 15552,
+   "ids_sha256": "32f01498d6edacd92d842df98bab64b7b731a188077f23cc1f79be7e1cb3cbd3",
+   "empty_plots": 0,
+   "unreadable_posters": 0,
+   "movies_without_kept_genre": 0,
+   "genres_per_movie": 2.48
+  },
+  "dev": {
+   "n": 2608,
+   "ids_sha256": "cfe9427a967a8dd368e21191907f90d51ad20259f74445960df22c584f6a58ce",
+   "empty_plots": 0,
+   "unreadable_posters": 0,
+   "movies_without_kept_genre": 0,
+   "genres_per_movie": 2.49
+  },
+  "test": {
+   "n": 7799,
+   "ids_sha256": "984075d75625f1b0b32d0a03312a9242146254e4f6c629d90cd5dcf1bf232a3d",
+   "empty_plots": 0,
+   "unreadable_posters": 0,
+   "movies_without_kept_genre": 0,
+   "genres_per_movie": 2.48
+  }
+ }
+}

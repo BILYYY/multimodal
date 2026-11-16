@@ -1,0 +1,5 @@
+# Image only: the network gets the poster vector and nothing else.
+name: image-only
+modalities: [image]
+train: {epochs: 30, batch_size: 256, lr: 1.0e-3, weight_decay: 1.0e-4, proj: 256, hidden: 512, dropout: 0.3}
+seeds: [0, 1, 2, 3, 4]

@@ -1,0 +1,6 @@
+data/
+mmimdb.tar.gz
+.venv/
+__pycache__/
+features/*.npy
+features/*_meta.json

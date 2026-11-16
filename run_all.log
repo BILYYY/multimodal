@@ -1,0 +1,177 @@
+nohup: ignoring input
+ok  test_f1_by_hand
+ok  test_genre_rule_and_labels
+ok  test_longest_plot_is_used
+ok  test_perfect_ranking_gives_ap_one
+ok  test_threshold_is_best_on_grid
+5 tests passed
+device: Tesla V100-SXM3-32GB
+23 genres kept, dropped: {'News': 39, 'Talk-Show': 2, 'Reality-TV': 1}
+train: 15552 movies, encoding plots ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9195.69it/s]
+train: encoding posters ...
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /home/coder/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]  7%|▋         | 7.12M/97.8M [00:00<00:01, 74.6MB/s] 28%|██▊       | 27.5M/97.8M [00:00<00:00, 156MB/s]  49%|████▉     | 48.0M/97.8M [00:00<00:00, 183MB/s] 70%|██████▉   | 68.1M/97.8M [00:00<00:00, 192MB/s] 91%|█████████ | 88.8M/97.8M [00:00<00:00, 201MB/s]100%|██████████| 97.8M/97.8M [00:00<00:00, 188MB/s]
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97143904 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (95616768 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97778814 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (96592500 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (93555000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (99083998 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97212000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (174960000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (99331758 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97888494 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (100233700 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (94770000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97965244 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+train: {'n': 15552, 'ids_sha256': '32f01498d6edacd92d842df98bab64b7b731a188077f23cc1f79be7e1cb3cbd3', 'empty_plots': 0, 'unreadable_posters': 0, 'movies_without_kept_genre': 0, 'genres_per_movie': 2.48}
+dev: 2608 movies, encoding plots ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8299.65it/s]
+dev: encoding posters ...
+dev: {'n': 2608, 'ids_sha256': 'cfe9427a967a8dd368e21191907f90d51ad20259f74445960df22c584f6a58ce', 'empty_plots': 0, 'unreadable_posters': 0, 'movies_without_kept_genre': 0, 'genres_per_movie': 2.49}
+test: 7799 movies, encoding plots ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6003.35it/s]
+test: encoding posters ...
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (99083998 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (92984898 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97200000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (100419400 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+/home/coder/ikt466multimodle/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101769871 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+test: {'n': 7799, 'ids_sha256': '984075d75625f1b0b32d0a03312a9242146254e4f6c629d90cd5dcf1bf232a3d', 'empty_plots': 0, 'unreadable_posters': 0, 'movies_without_kept_genre': 0, 'genres_per_movie': 2.48}
+features written to /home/coder/ikt466multimodle/features
+  C=1    dev macro-AP 0.5331
+  C=4    dev macro-AP 0.5534
+  C=16   dev macro-AP 0.5481
+  C=64   dev macro-AP 0.5423
+tfidf-lr: micro-F1 0.6122  macro-F1 0.4674  macro-AP 0.5405
+== text-only  seed 0  on cuda
+  best epoch 19/30  dev macro-AP 0.5480
+   full: micro-F1 0.6193 macro-AP 0.5413
+== text-only  seed 1  on cuda
+  best epoch 15/30  dev macro-AP 0.5479
+   full: micro-F1 0.6192 macro-AP 0.5384
+== text-only  seed 2  on cuda
+  best epoch 18/30  dev macro-AP 0.5447
+   full: micro-F1 0.6200 macro-AP 0.5385
+== text-only  seed 3  on cuda
+  best epoch 15/30  dev macro-AP 0.5393
+   full: micro-F1 0.6202 macro-AP 0.5397
+== text-only  seed 4  on cuda
+  best epoch 14/30  dev macro-AP 0.5454
+   full: micro-F1 0.6181 macro-AP 0.5393
+== image-only  seed 0  on cuda
+  best epoch 5/30  dev macro-AP 0.3408
+   full: micro-F1 0.5059 macro-AP 0.3254
+== image-only  seed 1  on cuda
+  best epoch 5/30  dev macro-AP 0.3461
+   full: micro-F1 0.5049 macro-AP 0.3274
+== image-only  seed 2  on cuda
+  best epoch 4/30  dev macro-AP 0.3394
+   full: micro-F1 0.5062 macro-AP 0.3248
+== image-only  seed 3  on cuda
+  best epoch 6/30  dev macro-AP 0.3418
+   full: micro-F1 0.4940 macro-AP 0.3212
+== image-only  seed 4  on cuda
+  best epoch 4/30  dev macro-AP 0.3430
+   full: micro-F1 0.5079 macro-AP 0.3256
+== fusion  seed 0  on cuda
+  best epoch 6/30  dev macro-AP 0.5865
+   full: micro-F1 0.6297 macro-AP 0.5698   image_missing: micro-F1 0.5170 macro-AP 0.5156   text_missing: micro-F1 0.4703 macro-AP 0.2868
+== fusion  seed 1  on cuda
+  best epoch 5/30  dev macro-AP 0.5889
+   full: micro-F1 0.6306 macro-AP 0.5670   image_missing: micro-F1 0.5311 macro-AP 0.5130   text_missing: micro-F1 0.4782 macro-AP 0.2967
+== fusion  seed 2  on cuda
+  best epoch 5/30  dev macro-AP 0.5907
+   full: micro-F1 0.6334 macro-AP 0.5705   image_missing: micro-F1 0.5451 macro-AP 0.5154   text_missing: micro-F1 0.4818 macro-AP 0.3006
+== fusion  seed 3  on cuda
+  best epoch 6/30  dev macro-AP 0.5869
+   full: micro-F1 0.6298 macro-AP 0.5700   image_missing: micro-F1 0.5237 macro-AP 0.5195   text_missing: micro-F1 0.4698 macro-AP 0.2861
+== fusion  seed 4  on cuda
+  best epoch 5/30  dev macro-AP 0.5842
+   full: micro-F1 0.6331 macro-AP 0.5663   image_missing: micro-F1 0.5372 macro-AP 0.5133   text_missing: micro-F1 0.4729 macro-AP 0.2919
+== fusion-moddrop  seed 0  on cuda
+  best epoch 6/30  dev macro-AP 0.5828
+   full: micro-F1 0.6313 macro-AP 0.5678   image_missing: micro-F1 0.6034 macro-AP 0.5177   text_missing: micro-F1 0.4790 macro-AP 0.3032
+== fusion-moddrop  seed 1  on cuda
+  best epoch 6/30  dev macro-AP 0.5890
+   full: micro-F1 0.6309 macro-AP 0.5664   image_missing: micro-F1 0.6010 macro-AP 0.5127   text_missing: micro-F1 0.4803 macro-AP 0.3017
+== fusion-moddrop  seed 2  on cuda
+  best epoch 7/30  dev macro-AP 0.5888
+   full: micro-F1 0.6263 macro-AP 0.5668   image_missing: micro-F1 0.6062 macro-AP 0.5214   text_missing: micro-F1 0.4744 macro-AP 0.2984
+== fusion-moddrop  seed 3  on cuda
+  best epoch 7/30  dev macro-AP 0.5904
+   full: micro-F1 0.6313 macro-AP 0.5675   image_missing: micro-F1 0.6059 macro-AP 0.5202   text_missing: micro-F1 0.4850 macro-AP 0.3015
+== fusion-moddrop  seed 4  on cuda
+  best epoch 5/30  dev macro-AP 0.5834
+   full: micro-F1 0.6361 macro-AP 0.5660   image_missing: micro-F1 0.6099 macro-AP 0.5087   text_missing: micro-F1 0.4845 macro-AP 0.3044
+# Test results (percent, mean ± standard deviation over seeds)
+
+One threshold per model, chosen on the dev split. Macro-AP needs no threshold.
+
+## Investigation 1: which inputs help?
+
+| Model | Seeds | Micro-F1 | Macro-F1 | Samples-F1 | Macro-AP |
+|---|---|---|---|---|---|
+| TF-IDF + LR (plot) | 1 | 61.2 | 46.7 | 60.6 | 54.1 |
+| Text only | 5 | 61.9 ± 0.1 | 53.0 ± 0.4 | 61.7 ± 0.1 | 53.9 ± 0.1 |
+| Image only | 5 | 50.4 ± 0.6 | 31.7 ± 1.0 | 49.8 ± 0.5 | 32.5 ± 0.2 |
+| Fusion | 5 | 63.1 ± 0.2 | 54.0 ± 0.6 | 62.9 ± 0.2 | 56.9 ± 0.2 |
+| Fusion + modality dropout | 5 | 63.1 ± 0.3 | 53.9 ± 0.5 | 62.8 ± 0.5 | 56.7 ± 0.1 |
+
+## Investigation 2: what happens when one input is missing at test time?
+
+| Model | Metric | Both inputs | Poster missing | Plot missing |
+|---|---|---|---|---|
+| Fusion | Micro-F1 | 63.1 ± 0.2 | 53.1 ± 1.1 | 47.5 ± 0.5 |
+| Fusion | Macro-AP | 56.9 ± 0.2 | 51.5 ± 0.3 | 29.2 ± 0.6 |
+| Fusion + modality dropout | Micro-F1 | 63.1 ± 0.3 | 60.5 ± 0.3 | 48.1 ± 0.4 |
+| Fusion + modality dropout | Macro-AP | 56.7 ± 0.1 | 51.6 ± 0.5 | 30.2 ± 0.2 |
+
+Reference points: Text only macro-AP 53.9 ± 0.1; Image only macro-AP 32.5 ± 0.2.
+
+## Computing resources
+
+| Model | Device | Trainable parameters | Train time per seed (s) |
+|---|---|---|---|
+| TF-IDF + LR (plot) | cpu | 2,300,000 | 24 |
+| Text only | Tesla V100-SXM3-32GB | 241,943 | 5 |
+| Image only | Tesla V100-SXM3-32GB | 667,927 | 4 |
+| Fusion | Tesla V100-SXM3-32GB | 897,559 | 4 |
+| Fusion + modality dropout | Tesla V100-SXM3-32GB | 897,559 | 5 |
+
+figures: /home/coder/ikt466multimodle/results/figures
+wrote /home/coder/ikt466multimodle/results/error_analysis.md
+micro_f1   checkpoint 0.6297   saved 0.6297
+macro_f1   checkpoint 0.5423   saved 0.5423
+macro_ap   checkpoint 0.5698   saved 0.5698
+REPRODUCED
