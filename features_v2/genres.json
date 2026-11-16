@@ -1,0 +1,29 @@
+{
+ "genres": [
+  "Drama",
+  "Comedy",
+  "Romance",
+  "Thriller",
+  "Crime",
+  "Action",
+  "Adventure",
+  "Horror",
+  "Documentary",
+  "Mystery",
+  "Sci-Fi",
+  "Fantasy",
+  "Family",
+  "War",
+  "Biography",
+  "History",
+  "Music",
+  "Animation",
+  "Musical",
+  "Western",
+  "Sport",
+  "Short",
+  "Film-Noir"
+ ],
+ "text_encoder": "sentence-transformers/all-mpnet-base-v2",
+ "image_encoder": "openai/clip-vit-large-patch14"
+}
